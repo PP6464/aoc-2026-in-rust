@@ -1,15 +1,11 @@
 use std::collections::HashMap;
-use std::fs::File;
-use std::io::{self, BufRead, BufReader, Error, ErrorKind};
+use std::io::{self, Error, ErrorKind};
+use crate::utils::utils::get_input_lines;
 
 pub fn day1() -> io::Result<()> {
-    let file = File::open("inputs/day1.txt")?;
-    let reader = BufReader::new(file);
     let mut bag = HashMap::<u32, u32>::new();
 
-    for line_res in reader.lines() {
-        let line = line_res?;
-
+    for line in get_input_lines(1)? {
         if !line.is_empty() {
             let value = line
                 .parse::<u32>()
