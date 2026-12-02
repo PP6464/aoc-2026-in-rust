@@ -17,6 +17,7 @@ fn main() -> io::Result<()> {
 
     match day {
         1 => days::day1::day1(),
+        2 => days::day2::day2(),
         _ => Err(Error::new(
             ErrorKind::NotFound,
             format!("Could not find day: {day}"),

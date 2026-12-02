@@ -2,11 +2,15 @@ use std::fs::{File, read_to_string};
 use std::io::{self, BufRead, BufReader};
 
 pub fn get_input_string(day: u8) -> io::Result<String> {
-    read_to_string(format!("inputs/day{day}.txt"))
+    Ok(read_to_string(format!("inputs/day{day}.txt"))?
+        .trim()
+        .to_string())
 }
 
 pub fn get_test_input_string(day: u8) -> io::Result<String> {
-    read_to_string(format!("inputs/day{day}-test.txt"))
+    Ok(read_to_string(format!("inputs/day{day}-test.txt"))?
+        .trim()
+        .to_string())
 }
 
 pub fn get_input_lines(day: u8) -> io::Result<impl Iterator<Item = String>> {
