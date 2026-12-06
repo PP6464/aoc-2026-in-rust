@@ -21,6 +21,7 @@ fn main() -> io::Result<()> {
         3 => days::day3::day3(),
         4 => days::day4::day4(),
         5 => days::day5::day5(),
+        6 => days::day6::day6(),
         _ => Err(Error::new(
             ErrorKind::NotFound,
             format!("Could not find day: {day}"),
